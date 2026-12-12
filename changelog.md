@@ -2,6 +2,20 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.2 - 12th December 2026
+
+- Added `.pre-commit-scripts/check_lock_version.py` and its
+  `check-lock-version` hook in `.pre-commit-config.yaml`: refuses a
+  commit whose staged `uv.lock` records a different version for this
+  project than `pyproject.toml`.
+- `.claude/rules/committing.md`: user-facing changes now update the
+  `docs/` page, with `README.md` kept as a short overview linking to
+  it; every version bump updates `uv.lock`'s own version line in the
+  same commit, via `check_lock_version.py --fix` on a non-code bump.
+- `crates/genetic_opt/Cargo.toml` and its `Cargo.lock` entry follow
+  the version to 9.2.2.
+
+
 ### v9.2.1 - 22nd November 2026
 
 - Rotated changelog: archived 2 entries to `changelog/2026.md`.
