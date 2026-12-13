@@ -2,6 +2,11 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.3 - 13th December 2026
+
+- Rotated changelog: archived 2 entries to `changelog/2026.md`.
+
+
 ### v9.2.2 - 12th December 2026
 
 - Added `.pre-commit-scripts/check_lock_version.py` and its
@@ -347,27 +352,3 @@
 - `App.svelte`: a failed `/api/info` request is now logged with
   `console.warn`, in place of an empty `.catch`, so the browser console
   says why the sidebar shows no version.
-
-
-### v8.1.8 - 25th October 2026
-
-- `BreedingView.svelte`: renamed `n_random` to `nRandom`, to match the
-  camelCase names around it.
-- `RunView.svelte`: `stopText` is now a `switch` with one case for each
-  `StopReason` and a `string` return type, so `svelte-check` fails when
-  a new stop reason has no text. Before, an unknown reason fell through
-  to the "mean score was the same" text.
-
-
-### v8.1.7 - 25th October 2026
-
-- `web/app.py`: typed the `func` argument of `_run` as
-  `Callable[..., dict[str, Any]]`, in place of `Any`.
-- `frontend/src/lib/api.ts`: added `n_jobs`, `selection` and
-  `tournament_size` to `SavedRun.fit_parameters`, which both
-  implementations save. `savedParameters` in `params.ts` now keeps only
-  the number parameters the forms show, and its test sample holds the
-  new fields.
-- Moved the sidebar's page icons into `pages` in `router.svelte.ts`, as
-  an `icon` field of each page, in place of a map keyed by path string
-  in `Sidebar.svelte`.

@@ -199,7 +199,7 @@ dependencies = [
 
 [[package]]
 name = "genetic_opt"
-version = "9.2.2"
+version = "9.2.3"
 dependencies = [
  "bson",
  "chrono",
