@@ -2,6 +2,16 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.5 - 13th December 2026
+
+- Updated the changelog pre-commit guards:
+  - `.pre-commit-scripts/check_changelog_headers.sh`: deleting one copy
+    of a version entry that appears twice in the staged changelogs no
+    longer counts as overwriting it.
+  - `.pre-commit-scripts/check_version_changelog.sh`: also checks a
+    version bump in the root `CMakeLists.txt`.
+
+
 ### v9.2.4 - 13th December 2026
 
 - Updated `.claude/rules/committing.md` from programme: the
