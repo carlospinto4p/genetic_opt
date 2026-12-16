@@ -2,6 +2,11 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.6 - 16th December 2026
+
+- Rotated changelog: archived 3 entries to `changelog/2026.md`.
+
+
 ### v9.2.5 - 13th December 2026
 
 - Updated the changelog pre-commit guards:
@@ -347,25 +352,3 @@
   - `Chromosome.__repr__`, `GeneSet.random_mutate` and
     `web/saved_runs.py` use it.
 - Added three tests to `tests/unit/test_chromosome.py`.
-
-
-### v9.0.1 - 25th October 2026
-
-- `algorithms/base.py`: `no_improvement_condition` compares the means of
-  the last two generations directly, as the crate's `mean_stalled` does,
-  in place of building every difference to read one.
-- Added a test that the condition is not met before two generations.
-
-
-### v9.0.0 - 25th October 2026
-
-- `gene_collection.py`: removed `select_random` from `GeneCollection`,
-  `GeneList` and `GeneSet`. Nothing called it; a run draws its genes
-  from the gene space's own `select_random`.
-
-
-### v8.1.9 - 25th October 2026
-
-- `App.svelte`: a failed `/api/info` request is now logged with
-  `console.warn`, in place of an empty `.catch`, so the browser console
-  says why the sidebar shows no version.
