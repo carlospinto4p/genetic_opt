@@ -155,7 +155,7 @@ wheels = [
 
 [[package]]
 name = "genetic-opt"
-version = "9.2.6"
+version = "9.2.7"
 source = { editable = "." }
 dependencies = [
     { name = "joblib" },

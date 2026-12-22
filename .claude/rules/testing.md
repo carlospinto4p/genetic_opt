@@ -13,8 +13,7 @@ paths:
 
 ## Test Structure
 
-Tests are split by **level** into sibling folders under `tests/`,
-per the global `testing-python.md` rule:
+Tests are split by **level** into sibling folders under `tests/`:
 
 | Suite | Location | Runs with | Purpose |
 |-------|----------|-----------|---------|
@@ -34,8 +33,7 @@ collaborators together. When one depends on an **external resource not
 always present** (a real DB path, service URL, or data vault), gate it
 behind an env var and let its fixture **skip gracefully** when unset,
 and mark the suite `pytestmark = pytest.mark.integration` — so the
-default `pytest tests/` run stays green everywhere. See the global
-`testing-python.md` rule for the full pattern.
+default `pytest tests/` run stays green everywhere.
 
 ## Style
 
@@ -54,8 +52,8 @@ default `pytest tests/` run stays green everywhere. See the global
   files.
 - Prefer `tmp_path` (built-in) for temporary files/databases.
 - Use `@pytest.fixture` without parentheses for consistency.
-- For SQLite-backed fixtures, use the session-scoped template
-  pattern — see the shared `testing-python` rule.
+- For SQLite-backed fixtures, build the schema once per session, then
+  give each test its own copy of that database.
 
 ## Assertions
 

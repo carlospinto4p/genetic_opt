@@ -2,6 +2,12 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.7 - 22nd December 2026
+
+- Corrected `.claude/rules/testing.md`: it no longer refers to a rule that
+  is not in this repository.
+
+
 ### v9.2.6 - 16th December 2026
 
 - Rotated changelog: archived 3 entries to `changelog/2026.md`.
