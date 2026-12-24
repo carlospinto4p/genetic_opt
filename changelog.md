@@ -2,6 +2,11 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.8 - 24th December 2026
+
+- Rotated changelog: archived 2 entries to `changelog/2026.md`.
+
+
 ### v9.2.7 - 22nd December 2026
 
 - Corrected `.claude/rules/testing.md`: it no longer refers to a rule that
@@ -337,24 +342,3 @@
     saved by the crate, a list and a set, as BSON and as JSON.
   - `tests/unit/web/test_saved_runs.py`: `saved_run` sends the
     dictionary genes of a set as sorted JSON text.
-
-
-### v9.0.3 - 25th October 2026
-
-- Fixed `niceTicks` in `frontend/src/lib/format.ts` never ending on a
-  range that is not finite, such as the ±Infinity that `LineChart`
-  passes for an empty series. Such a range gets the ticks of 0 to 1.
-- Added two tests to `frontend/src/lib/format.test.ts`.
-
-
-### v9.0.2 - 25th October 2026
-
-- Fixed a set Chromosome whose genes are of types that do not compare,
-  such as `{1, "a"}` from a `ValuesGeneSpace`: its `repr`, and so its
-  `id`, and its mutation raised `TypeError`.
-  - Added `sorted_genes` to `gene_collection.py`: the plain sort, or
-    the sort by type name first when the plain one raises. Genes that
-    compare keep their order, so saved ids do not change.
-  - `Chromosome.__repr__`, `GeneSet.random_mutate` and
-    `web/saved_runs.py` use it.
-- Added three tests to `tests/unit/test_chromosome.py`.
