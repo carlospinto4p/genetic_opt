@@ -2,6 +2,13 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.9 - 25th December 2026
+
+- `.claude/rules/versioning.md`: breaking changes are collected for the
+  next major version, which the owner decides when to make. One that
+  touches nothing released yet takes a minor version.
+
+
 ### v9.2.8 - 24th December 2026
 
 - Rotated changelog: archived 2 entries to `changelog/2026.md`.
