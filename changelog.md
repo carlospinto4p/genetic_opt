@@ -2,6 +2,11 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.11 - 28th December 2026
+
+- Rotated changelog: archived 3 entries to `changelog/2026.md`.
+
+
 ### v9.2.10 - 26th December 2026
 
 - Removed the `warn-unstaged-claude` pre-commit check and its script. It never
@@ -327,35 +332,3 @@
   - `crates/genetic_opt/tests/algorithm.rs`:
     `a_score_that_is_not_finite_stops_the_run`, and a first population
     with an infinite score.
-
-
-### v9.0.6 - 25th October 2026
-
-- Fixed `loadExamples` in `frontend/src/lib/store.svelte.ts` keeping
-  the error of a failed load after a later load succeeds, so the
-  Knapsack, Function and Guide pages kept showing the server error
-  with the examples loaded.
-- Added two tests of `loadExamples` to `frontend/src/lib/store.test.ts`:
-  it asks again after a failed load, and asks nothing more once loaded.
-
-
-### v9.0.5 - 25th October 2026
-
-- Added `frontend/src/lib/api.test.ts`: 5 tests of the error `request()`
-  throws, from a text `detail`, from the list of errors of a refused
-  request, from a body that is not JSON and from JSON without a
-  `detail`, and of the JSON of a response that is ok.
-
-
-### v9.0.4 - 25th October 2026
-
-- Added tests of what a run gives and what the explainer opens:
-  - `tests/unit/algorithms/test_base.py`: the bests of a run are
-    unique, at most `N_BESTS` and best first, maximizing and
-    minimizing.
-  - `crates/genetic_opt/tests/algorithm.rs`: the same cap and order in
-    `the_population_keeps_its_size_and_is_sorted_best_first`.
-  - `tests/integration/test_rust_layout.py`: `saved_run` opens a run
-    saved by the crate, a list and a set, as BSON and as JSON.
-  - `tests/unit/web/test_saved_runs.py`: `saved_run` sends the
-    dictionary genes of a set as sorted JSON text.
