@@ -120,3 +120,13 @@ repos:
         language: system
         pass_filenames: false
         files: '^(pyproject\.toml|uv\.lock)$'
+  - repo: local
+    hooks:
+      # Needs `corepack pnpm -C frontend install` once per checkout. Took
+      # 4 s on 2026-12-29.
+      - id: svelte-check
+        name: svelte-check (frontend)
+        entry: corepack pnpm -C frontend run check
+        language: system
+        files: '^frontend/(src/.*\.(js|ts|svelte|html)|[^/]+\.(js|ts)|[jt]sconfig\.json|pnpm-lock\.yaml)$'
+        pass_filenames: false

@@ -2,6 +2,13 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.12 - 29th December 2026
+
+- Added a `svelte-check` pre-commit check. A commit that changes the
+  frontend is refused when its types have errors. It needs
+  `corepack pnpm -C frontend install` once per checkout.
+
+
 ### v9.2.11 - 28th December 2026
 
 - Rotated changelog: archived 3 entries to `changelog/2026.md`.
