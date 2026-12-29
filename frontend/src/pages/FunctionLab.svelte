@@ -1,37 +1,37 @@
 <script lang="ts">
-  import FitForm from '../components/FitForm.svelte'
-  import FunctionPlot from '../components/FunctionPlot.svelte'
-  import GeneStrip from '../components/GeneStrip.svelte'
-  import RunView from '../components/RunView.svelte'
-  import ServerError from '../components/ServerError.svelte'
-  import { runFunction } from '../lib/api'
-  import { fmt } from '../lib/format'
-  import { loadExamples, resetLab, runLab, store } from '../lib/store.svelte'
+  import FitForm from '../components/FitForm.svelte';
+  import FunctionPlot from '../components/FunctionPlot.svelte';
+  import GeneStrip from '../components/GeneStrip.svelte';
+  import RunView from '../components/RunView.svelte';
+  import ServerError from '../components/ServerError.svelte';
+  import { runFunction } from '../lib/api';
+  import { fmt } from '../lib/format';
+  import { loadExamples, resetLab, runLab, store } from '../lib/store.svelte';
 
-  loadExamples()
+  loadExamples();
 
-  let lab = store.fn
+  let lab = store.fn;
 </script>
 
 <h1>Find the highest point of a curve</h1>
 <p>
-  The function is <code>f(x) = x · sin(10πx) + 1</code>. It has many peaks, higher
-  the further <code>x</code> is from 0. A search that only climbs from where it
-  starts ends on the nearest peak. Here the population spreads over the whole
-  interval and has to find the highest one.
+  The function is <code>f(x) = x · sin(10πx) + 1</code>. It has many peaks,
+  higher the further <code>x</code> is from 0. A search that only climbs from where
+  it starts ends on the nearest peak. Here the population spreads over the whole interval
+  and has to find the highest one.
 </p>
 
 <div class="card explain">
   <h3>How a chromosome stands for a number</h3>
   <p>
-    A chromosome is a list of bits, read as a whole number: the first gene is the
-    highest bit. That number is stretched over the interval, so all zeros is the
-    lowest <code>x</code> and all ones is the highest. With 16 bits there are 65,536
-    points to choose from. The score is <code>f(x)</code>.
+    A chromosome is a list of bits, read as a whole number: the first gene is
+    the highest bit. That number is stretched over the interval, so all zeros is
+    the lowest <code>x</code> and all ones is the highest. With 16 bits there
+    are 65,536 points to choose from. The score is <code>f(x)</code>.
   </p>
   <p class="muted">
-    A change in the first gene moves <code>x</code> by half the interval. A change in
-    the last one barely moves it. The same mutation can be a big jump or a tiny
+    A change in the first gene moves <code>x</code> by half the interval. A change
+    in the last one barely moves it. The same mutation can be a big jump or a tiny
     step, depending on where it falls.
   </p>
 </div>
@@ -66,7 +66,11 @@
     <h3>Parameters of the run</h3>
     <FitForm bind:params={lab.problem.fit} limits={store.examples.limits} />
     <div class="actions">
-      <button class="primary" disabled={lab.running} onclick={() => runLab(lab, runFunction)}>
+      <button
+        class="primary"
+        disabled={lab.running}
+        onclick={() => runLab(lab, runFunction)}
+      >
         {lab.running ? 'Running…' : 'Run the algorithm'}
       </button>
       {#if lab.error}<span class="error">{lab.error}</span>{/if}

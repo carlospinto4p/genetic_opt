@@ -1,24 +1,24 @@
 <script lang="ts">
-  import type { FitParams } from '../lib/api'
-  import { type NumberParam, paramLabels } from '../lib/params'
+  import type { FitParams } from '../lib/api';
+  import { type NumberParam, paramLabels } from '../lib/params';
 
   // The fields of `FitConfig`, and the two seeds of the algorithm
   let {
     params = $bindable(),
     limits,
   }: {
-    params: FitParams
-    limits: { n_generations: number; population_size: number }
-  } = $props()
+    params: FitParams;
+    limits: { n_generations: number; population_size: number };
+  } = $props();
 
   type NumberField = {
-    key: NumberParam
-    label: string
-    help: string
-    min: number
-    max?: number
-    step: number
-  }
+    key: NumberParam;
+    label: string;
+    help: string;
+    min: number;
+    max?: number;
+    step: number;
+  };
 
   let fields: NumberField[] = $derived([
     {
@@ -82,7 +82,7 @@
       min: 0,
       step: 1,
     },
-  ])
+  ]);
 </script>
 
 <div class="form">

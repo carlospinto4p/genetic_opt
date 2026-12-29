@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { savedParameters } from './params'
+import { describe, expect, it } from 'vitest';
+import { savedParameters } from './params';
 
 describe('savedParameters', () => {
   it('labels what a saved run holds, in the forms order', () => {
@@ -14,7 +14,7 @@ describe('savedParameters', () => {
       n_jobs: 1,
       selection: 'tournament' as const,
       tournament_size: 3,
-    }
+    };
     expect(savedParameters(p)).toEqual([
       ['Population size', 50],
       ['Generations asked', 30],
@@ -23,6 +23,6 @@ describe('savedParameters', () => {
       ['Mutation probability', 0.05],
       ['Minimum different', 2],
       ['Algorithm seed', 7],
-    ])
-  })
-})
+    ]);
+  });
+});

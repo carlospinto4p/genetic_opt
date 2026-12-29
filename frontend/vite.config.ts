@@ -1,10 +1,10 @@
 /// <reference types="vitest/config" />
-import { svelte } from '@sveltejs/vite-plugin-svelte'
-import { svelteTesting } from '@testing-library/svelte/vite'
-import { defineConfig } from 'vite'
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { svelteTesting } from '@testing-library/svelte/vite';
+import { defineConfig } from 'vite';
 
 // The API, `uv run python -m genetic_opt.web.app`, listens on 5209.
-const API_PORT = Number(process.env.GENETIC_OPT_WEB_PORT ?? 5209)
+const API_PORT = Number(process.env.GENETIC_OPT_WEB_PORT ?? 5209);
 
 export default defineConfig({
   // `svelteTesting` only acts under Vitest. A component test sets
@@ -17,4 +17,4 @@ export default defineConfig({
   },
   preview: { port: 5208, strictPort: true },
   test: { setupFiles: ['src/test-setup.ts'] },
-})
+});

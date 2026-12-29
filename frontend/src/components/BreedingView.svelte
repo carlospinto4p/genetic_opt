@@ -1,8 +1,13 @@
 <script lang="ts" generics="D">
-  import type { Breeding, Child, Member } from '../lib/api'
-  import { crossedGenes, geneOrigins, parentAt, type Parent } from '../lib/breeding'
-  import { fmt } from '../lib/format'
-  import GeneStrip from './GeneStrip.svelte'
+  import type { Breeding, Child, Member } from '../lib/api';
+  import {
+    crossedGenes,
+    geneOrigins,
+    parentAt,
+    type Parent,
+  } from '../lib/breeding';
+  import { fmt } from '../lib/format';
+  import GeneStrip from './GeneStrip.svelte';
 
   // How one generation was made from the one before it, `previous`
   let {
@@ -11,27 +16,31 @@
     populationSize,
     off = () => [],
   }: {
-    breeding: Breeding<D>
-    previous: Member<D>[]
-    populationSize: number
-    off?: (c: Parent<D> | Child<D>) => number[]
-  } = $props()
+    breeding: Breeding<D>;
+    previous: Member<D>[];
+    populationSize: number;
+    off?: (c: Parent<D> | Child<D>) => number[];
+  } = $props();
 
-  const SHOWN = 4
-  let showAll = $state(false)
+  const SHOWN = 4;
+  let showAll = $state(false);
 
-  let nRandom =$derived(breeding.n_crossovers - breeding.n_besties)
-  let pairs = $derived(showAll ? breeding.pairs : breeding.pairs.slice(0, SHOWN))
-  let children = $derived(breeding.pairs.flatMap((p) => p.children))
-  let stayed = $derived(children.filter((c) => c.stayed).length)
-  let changedGenes = $derived(children.reduce((n, c) => n + c.changed.length, 0))
+  let nRandom = $derived(breeding.n_crossovers - breeding.n_besties);
+  let pairs = $derived(
+    showAll ? breeding.pairs : breeding.pairs.slice(0, SHOWN),
+  );
+  let children = $derived(breeding.pairs.flatMap((p) => p.children));
+  let stayed = $derived(children.filter((c) => c.stayed).length);
+  let changedGenes = $derived(
+    children.reduce((n, c) => n + c.changed.length, 0),
+  );
 
   // How many times each rank of the last generation was picked
   let picks = $derived.by(() => {
-    const counts = Array<number>(populationSize).fill(0)
-    for (const rank of breeding.parents) counts[rank] += 1
-    return counts
-  })
+    const counts = Array<number>(populationSize).fill(0);
+    for (const rank of breeding.parents) counts[rank] += 1;
+    return counts;
+  });
 </script>
 
 {#if breeding.n_crossovers === 0}
@@ -42,11 +51,14 @@
 {:else}
   <h3>1. Pick the parents</h3>
   <p>
-    {breeding.n_crossovers} parents: the {breeding.n_besties} best of the last
-    generation, and {nRandom} drawn at random from the rest. A random one can
-    be drawn twice. They are shuffled, then paired in order.
+    {breeding.n_crossovers} parents: the {breeding.n_besties} best of the last generation,
+    and {nRandom} drawn at random from the rest. A random one can be drawn twice.
+    They are shuffled, then paired in order.
   </p>
-  <div class="ranks" aria-label="Ranks of the last generation picked as parents">
+  <div
+    class="ranks"
+    aria-label="Ranks of the last generation picked as parents"
+  >
     {#each picks as count, rank (rank)}
       <span
         class="rank"
@@ -102,11 +114,18 @@
           <div class="child">
             <div class="row">
               <span class="who">Child {j + 1}, crossed</span>
-              <GeneStrip genes={crossed} origins={geneOrigins(crossed, a.genes, b.genes)} />
+              <GeneStrip
+                genes={crossed}
+                origins={geneOrigins(crossed, a.genes, b.genes)}
+              />
             </div>
             <div class="row">
               <span class="who">Child {j + 1}, mutated</span>
-              <GeneStrip genes={child.genes} changed={child.changed} off={off(child)} />
+              <GeneStrip
+                genes={child.genes}
+                changed={child.changed}
+                off={off(child)}
+              />
               <span class="meta">
                 score {fmt(child.score)}
                 <span class="chip" class:stayed={child.stayed}>
@@ -121,7 +140,9 @@
   {/each}
   {#if breeding.pairs.length > SHOWN}
     <button onclick={() => (showAll = !showAll)}>
-      {showAll ? `Show the first ${SHOWN} pairs` : `Show all ${breeding.pairs.length} pairs`}
+      {showAll
+        ? `Show the first ${SHOWN} pairs`
+        : `Show all ${breeding.pairs.length} pairs`}
     </button>
   {/if}
 

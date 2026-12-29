@@ -1,5 +1,5 @@
 <script lang="ts">
-  let { error }: { error: string } = $props()
+  let { error }: { error: string } = $props();
 </script>
 
 <p class="error">

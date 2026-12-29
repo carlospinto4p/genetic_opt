@@ -1,67 +1,82 @@
 <script lang="ts">
-  import GeneStrip from '../components/GeneStrip.svelte'
-  import ServerError from '../components/ServerError.svelte'
-  import { runKnapsack, type Gene, type GeneOrigin } from '../lib/api'
-  import { crossedGenes, parentAt } from '../lib/breeding'
-  import { fmt } from '../lib/format'
-  import { offGenes } from '../lib/knapsack'
-  import { loadExamples, runLab, store } from '../lib/store.svelte'
+  import GeneStrip from '../components/GeneStrip.svelte';
+  import ServerError from '../components/ServerError.svelte';
+  import { runKnapsack, type Gene, type GeneOrigin } from '../lib/api';
+  import { crossedGenes, parentAt } from '../lib/breeding';
+  import { fmt } from '../lib/format';
+  import { offGenes } from '../lib/knapsack';
+  import { loadExamples, runLab, store } from '../lib/store.svelte';
 
   // Every example on this page comes from one real run of the
   // package's `Knapsack`, with the defaults of the server.
-  let lab = store.guide
+  let lab = store.guide;
 
   loadExamples().then(() => {
-    if (!lab.run && !lab.running) runLab(lab, runKnapsack)
-  })
+    if (!lab.run && !lab.running) runLab(lab, runKnapsack);
+  });
 
-  let ran = $derived(lab.ran)
-  let run = $derived(lab.run)
-  let first = $derived(run?.generations[0].population[0])
-  let breeding = $derived(run?.generations[1]?.breeding)
-  let pair = $derived(breeding?.pairs[0])
+  let ran = $derived(lab.ran);
+  let run = $derived(lab.run);
+  let first = $derived(run?.generations[0].population[0]);
+  let breeding = $derived(run?.generations[1]?.breeding);
+  let pair = $derived(breeding?.pairs[0]);
   let parentA = $derived(
-    pair && breeding && run ? parentAt(breeding, run.generations[0].population, pair.a) : undefined,
-  )
+    pair && breeding && run
+      ? parentAt(breeding, run.generations[0].population, pair.a)
+      : undefined,
+  );
   let parentB = $derived(
-    pair && breeding && run ? parentAt(breeding, run.generations[0].population, pair.b) : undefined,
-  )
+    pair && breeding && run
+      ? parentAt(breeding, run.generations[0].population, pair.b)
+      : undefined,
+  );
   // A child the mutation changed, to show one
   let mutated = $derived(
     run?.generations
       .flatMap((g) => g.breeding?.pairs.flatMap((p) => p.children) ?? [])
       .find((c) => c.changed.length > 0),
-  )
+  );
 
-  let length = $derived(ran?.weights.length ?? 10)
-  let cut = $state(4)
+  let length = $derived(ran?.weights.length ?? 10);
+  let cut = $state(4);
 
   function cross(a: Gene[], b: Gene[]) {
     const origins = (start: GeneOrigin, end: GeneOrigin) =>
-      a.map((g, i) => (g === b[i] ? 'both' : i < cut ? start : end)) as GeneOrigin[]
+      a.map((g, i) =>
+        g === b[i] ? 'both' : i < cut ? start : end,
+      ) as GeneOrigin[];
     return [
-      { genes: [...a.slice(0, cut), ...b.slice(cut)], origins: origins('a', 'b') },
-      { genes: [...b.slice(0, cut), ...a.slice(cut)], origins: origins('b', 'a') },
-    ]
+      {
+        genes: [...a.slice(0, cut), ...b.slice(cut)],
+        origins: origins('a', 'b'),
+      },
+      {
+        genes: [...b.slice(0, cut), ...a.slice(cut)],
+        origins: origins('b', 'a'),
+      },
+    ];
   }
 
-  let crossed = $derived(parentA && parentB ? cross(parentA.genes, parentB.genes) : [])
+  let crossed = $derived(
+    parentA && parentB ? cross(parentA.genes, parentB.genes) : [],
+  );
 
-  let fit = $derived(ran?.fit)
+  let fit = $derived(ran?.fit);
   let selection = $derived(
     breeding && {
       n: breeding.n_crossovers,
       best: breeding.n_besties,
       random: breeding.n_crossovers - breeding.n_besties,
     },
-  )</script>
+  );
+</script>
 
 <h1>How a genetic algorithm works</h1>
 <p>
   A genetic algorithm searches by breeding. It keeps a population of candidate
-  answers, lets the better ones have children, and repeats. Everything on this page
-  comes from one real run of the package's Knapsack example: some objects, a bag,
-  and the question of which objects to pack for the most value.
+  answers, lets the better ones have children, and repeats. Everything on this
+  page comes from one real run of the package's Knapsack example: some objects,
+  a bag, and the question of which objects to pack for the most value.
 </p>
 
 {#if store.examplesError || lab.error}
@@ -73,8 +88,8 @@
   <div class="card">
     <h3>Gene</h3>
     <p>
-      One symbol. In the Knapsack every gene is a 0 or a 1: leave an object out, or
-      put it in.
+      One symbol. In the Knapsack every gene is a 0 or a 1: leave an object out,
+      or put it in.
     </p>
   </div>
   <div class="card">
@@ -88,8 +103,9 @@
     <h3>Chromosome</h3>
     <p>
       A fixed number of genes: one candidate answer. It is a list, where order
-      counts and a gene can repeat, or a set, where it cannot
-      (<code>chromosome_as_set</code>).
+      counts and a gene can repeat, or a set, where it cannot (<code>
+        chromosome_as_set
+      </code>).
     </p>
   </div>
   <div class="card">
@@ -103,8 +119,8 @@
     <h3>Fitness and score</h3>
     <p>
       <code>fitness_func</code> gives each chromosome a <code>Score</code>.
-      <code>minimize</code> says whether lower is better. A chromosome seen before is
-      not scored again: its score is cached.
+      <code>minimize</code> says whether lower is better. A chromosome seen before
+      is not scored again: its score is cached.
     </p>
   </div>
   <div class="card">
@@ -128,33 +144,44 @@
     </div>
     <p>
       Genes <code>{first.genes.join('')}</code> ask for objects
-      {first.genes.flatMap((g, i) => (g ? [i + 1] : [])).join(', ')}. Decoded, the bag
-      holds objects {first.decoded.flatMap((g, i) => (g ? [i + 1] : [])).join(', ')}:
-      the crossed-out genes asked for an object that no longer fit under the capacity
-      of {ran.capacity}. Its score, the value of the bag, is <b>{fmt(first.score)}</b>.
+      {first.genes.flatMap((g, i) => (g ? [i + 1] : [])).join(', ')}. Decoded,
+      the bag holds objects {first.decoded
+        .flatMap((g, i) => (g ? [i + 1] : []))
+        .join(', ')}: the crossed-out genes asked for an object that no longer
+      fit under the capacity of {ran.capacity}. Its score, the value of the bag,
+      is <b>{fmt(first.score)}</b>.
     </p>
   </div>
 {/if}
 
 <h2>The loop</h2>
-<svg class="loop" viewBox="0 0 960 250" role="img" aria-label="The steps of a run">
+<svg
+  class="loop"
+  viewBox="0 0 960 250"
+  role="img"
+  aria-label="The steps of a run"
+>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker
+      id="arrow"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto"
+    >
       <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
     </marker>
   </defs>
-  {#each [
-    { x: 20, y: 20, t: 'Random start', s: 'generation 0' },
-    { x: 260, y: 20, t: 'Score and sort', s: 'best first' },
-    { x: 500, y: 20, t: 'Stop?', s: 'checked each generation' },
-    { x: 20, y: 160, t: 'Pick parents', s: 'best + random' },
-    { x: 260, y: 160, t: 'Cross pairs', s: 'one cut each' },
-    { x: 500, y: 160, t: 'Mutate children', s: 'redraw some genes' },
-    { x: 740, y: 160, t: 'Keep the best', s: 'old + children, cut' },
-  ] as box (box.t)}
+  {#each [{ x: 20, y: 20, t: 'Random start', s: 'generation 0' }, { x: 260, y: 20, t: 'Score and sort', s: 'best first' }, { x: 500, y: 20, t: 'Stop?', s: 'checked each generation' }, { x: 20, y: 160, t: 'Pick parents', s: 'best + random' }, { x: 260, y: 160, t: 'Cross pairs', s: 'one cut each' }, { x: 500, y: 160, t: 'Mutate children', s: 'redraw some genes' }, { x: 740, y: 160, t: 'Keep the best', s: 'old + children, cut' }] as box (box.t)}
     <rect x={box.x} y={box.y} width="200" height="64" rx="10" class="box" />
-    <text x={box.x + 100} y={box.y + 28} text-anchor="middle" class="box-title">{box.t}</text>
-    <text x={box.x + 100} y={box.y + 50} text-anchor="middle" class="box-sub">{box.s}</text>
+    <text x={box.x + 100} y={box.y + 28} text-anchor="middle" class="box-title">
+      {box.t}
+    </text>
+    <text x={box.x + 100} y={box.y + 50} text-anchor="middle" class="box-sub">
+      {box.s}
+    </text>
   {/each}
   <path d="M220,52 L256,52" class="flow" />
   <path d="M460,52 L496,52" class="flow" />
@@ -166,7 +193,9 @@
   <path d="M460,192 L496,192" class="flow" />
   <path d="M700,192 L736,192" class="flow" />
   <path d="M840,160 L840,132 L650,132 L650,88" class="flow back" />
-  <text x="745" y="125" class="box-sub" text-anchor="middle">next generation</text>
+  <text x="745" y="125" class="box-sub" text-anchor="middle">
+    next generation
+  </text>
 </svg>
 
 <h2>1. Pick the parents</h2>
@@ -193,8 +222,18 @@
 </p>
 {#if parentA && parentB}
   <div class="card example">
-    <div class="row"><span class="who">Parent A</span><GeneStrip genes={parentA.genes} size={26} /></div>
-    <div class="row"><span class="who">Parent B</span><GeneStrip genes={parentB.genes} size={26} /></div>
+    <div class="row">
+      <span class="who">Parent A</span><GeneStrip
+        genes={parentA.genes}
+        size={26}
+      />
+    </div>
+    <div class="row">
+      <span class="who">Parent B</span><GeneStrip
+        genes={parentB.genes}
+        size={26}
+      />
+    </div>
     <label class="cut">
       <span>Cut after gene <b>{cut}</b></span>
       <input type="range" min="1" max={length - 1} bind:value={cut} />
@@ -216,13 +255,18 @@
 <h2>3. Mutate the children</h2>
 <p>
   Each gene of each child is drawn again from the gene space with probability
-  <code>mutate_prob</code>. A redrawn bit comes out the same half the time, so with
-  the default 0.05 about 2.5% of the genes change. Mutation brings back genes the
-  whole population had lost.
+  <code>mutate_prob</code>. A redrawn bit comes out the same half the time, so
+  with the default 0.05 about 2.5% of the genes change. Mutation brings back
+  genes the whole population had lost.
 </p>
 {#if mutated}
   <div class="card example">
-    <div class="row"><span class="who">After crossing</span><GeneStrip genes={crossedGenes(mutated)} size={26} /></div>
+    <div class="row">
+      <span class="who">After crossing</span><GeneStrip
+        genes={crossedGenes(mutated)}
+        size={26}
+      />
+    </div>
     <div class="row">
       <span class="who">After mutation</span>
       <GeneStrip genes={mutated.genes} changed={mutated.changed} size={26} />
@@ -254,7 +298,9 @@
     <code>stop_without_improvement</code> is on. It is on by default, and often ends
     a run early.
   </li>
-  <li>When an <code>exit_condition</code> given to <code>fit</code> says so.</li>
+  <li>
+    When an <code>exit_condition</code> given to <code>fit</code> says so.
+  </li>
 </ul>
 
 <h2>The parameters</h2>
@@ -264,14 +310,46 @@
       <tr><th>FitConfig field</th><th>Default</th><th>What it does</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>population_size</code></td><td>none</td><td>Chromosomes in each generation.</td></tr>
-      <tr><td><code>n_generations</code></td><td>none</td><td>Generations bred after the first, at most.</td></tr>
-      <tr><td><code>crossovers_prop</code></td><td>0.7</td><td>Share of the population picked as parents.</td></tr>
-      <tr><td><code>besties_prop</code></td><td>0.6</td><td>Share of the parents taken from the top.</td></tr>
-      <tr><td><code>mutate_prob</code></td><td>0.05</td><td>Chance that a gene of a child is redrawn.</td></tr>
-      <tr><td><code>min_population_size</code></td><td>10</td><td>Stop below this many different chromosomes.</td></tr>
-      <tr><td><code>stop_without_improvement</code></td><td>on</td><td>Stop when the mean score stalls.</td></tr>
-      <tr><td><code>n_jobs</code></td><td>-2</td><td>Processes that score chromosomes. This site uses 1.</td></tr>
+      <tr>
+        <td><code>population_size</code></td><td>none</td><td>
+          Chromosomes in each generation.
+        </td>
+      </tr>
+      <tr>
+        <td><code>n_generations</code></td><td>none</td><td>
+          Generations bred after the first, at most.
+        </td>
+      </tr>
+      <tr>
+        <td><code>crossovers_prop</code></td><td>0.7</td><td>
+          Share of the population picked as parents.
+        </td>
+      </tr>
+      <tr>
+        <td><code>besties_prop</code></td><td>0.6</td><td>
+          Share of the parents taken from the top.
+        </td>
+      </tr>
+      <tr>
+        <td><code>mutate_prob</code></td><td>0.05</td><td>
+          Chance that a gene of a child is redrawn.
+        </td>
+      </tr>
+      <tr>
+        <td><code>min_population_size</code></td><td>10</td><td>
+          Stop below this many different chromosomes.
+        </td>
+      </tr>
+      <tr>
+        <td><code>stop_without_improvement</code></td><td>on</td><td>
+          Stop when the mean score stalls.
+        </td>
+      </tr>
+      <tr>
+        <td><code>n_jobs</code></td><td>-2</td><td>
+          Processes that score chromosomes. This site uses 1.
+        </td>
+      </tr>
     </tbody>
   </table>
 </div>
@@ -279,8 +357,8 @@
 <h2>Try it</h2>
 <p>
   <a href="#/knapsack">Knapsack</a> runs the example with your own objects and
-  parameters. <a href="#/function">Find a maximum</a> runs a problem where each
-  chromosome stands for a number. Both let you step through every generation.
+  parameters. <a href="#/function">Find a maximum</a> runs a problem where each chromosome
+  stands for a number. Both let you step through every generation.
 </p>
 
 <style>

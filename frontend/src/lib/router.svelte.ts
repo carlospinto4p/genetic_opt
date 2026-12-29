@@ -14,17 +14,17 @@ export const pages = [
     icon: 'M3 17c3 0 3-10 6-10s3 8 6 8 3-11 6-11',
   },
   { path: '/saved', label: 'Open a saved run', icon: 'M3 7h6l2 2h10v10H3V7z' },
-] as const
+] as const;
 
-export type PagePath = (typeof pages)[number]['path']
+export type PagePath = (typeof pages)[number]['path'];
 
 function current(): PagePath {
-  const path = location.hash.replace(/^#/, '') || '/'
-  return pages.some((p) => p.path === path) ? (path as PagePath) : '/'
+  const path = location.hash.replace(/^#/, '') || '/';
+  return pages.some((p) => p.path === path) ? (path as PagePath) : '/';
 }
 
-export const route = $state({ path: current() })
+export const route = $state({ path: current() });
 
 window.addEventListener('hashchange', () => {
-  route.path = current()
-})
+  route.path = current();
+});

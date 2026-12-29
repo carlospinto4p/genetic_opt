@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Gene, GeneOrigin } from '../lib/api'
+  import type { Gene, GeneOrigin } from '../lib/api';
 
   // A Chromosome drawn as one square per gene: filled for 1, empty for
   // 0. Optional marks: the parent each gene came from (a bar under
@@ -13,32 +13,32 @@
     size = 22,
     label = '',
   }: {
-    genes: Gene[]
-    origins?: GeneOrigin[]
-    changed?: number[]
-    off?: number[]
-    size?: number
-    label?: string
-  } = $props()
+    genes: Gene[];
+    origins?: GeneOrigin[];
+    changed?: number[];
+    off?: number[];
+    size?: number;
+    label?: string;
+  } = $props();
 
-  const originName = { a: 'parent A', b: 'parent B', both: 'both parents' }
+  const originName = { a: 'parent A', b: 'parent B', both: 'both parents' };
 
-  let changedSet = $derived(new Set(changed))
-  let offSet = $derived(new Set(off))
+  let changedSet = $derived(new Set(changed));
+  let offSet = $derived(new Set(off));
 
   function title(i: number): string {
-    const parts = [`gene ${i + 1}: ${genes[i]}`]
-    if (origins) parts.push(`from ${originName[origins[i]]}`)
-    if (changedSet.has(i)) parts.push('changed by the mutation')
-    if (offSet.has(i)) parts.push('turned off when decoded')
-    return parts.join(', ')
+    const parts = [`gene ${i + 1}: ${genes[i]}`];
+    if (origins) parts.push(`from ${originName[origins[i]]}`);
+    if (changedSet.has(i)) parts.push('changed by the mutation');
+    if (offSet.has(i)) parts.push('turned off when decoded');
+    return parts.join(', ');
   }
 
   // A table can hold thousands of squares, redrawn on every step of
   // Play: build a square's tooltip only when the pointer reaches it
   function showTitle(e: PointerEvent) {
-    const gene = (e.target as HTMLElement).closest<HTMLElement>('.gene')
-    if (gene) gene.title = title(Number(gene.dataset.i))
+    const gene = (e.target as HTMLElement).closest<HTMLElement>('.gene');
+    if (gene) gene.title = title(Number(gene.dataset.i));
   }
 </script>
 

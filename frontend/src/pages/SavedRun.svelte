@@ -1,28 +1,28 @@
 <script lang="ts">
-  import RunView from '../components/RunView.svelte'
-  import { fmt } from '../lib/format'
-  import { savedParameters } from '../lib/params'
-  import { openSaved, store } from '../lib/store.svelte'
+  import RunView from '../components/RunView.svelte';
+  import { fmt } from '../lib/format';
+  import { savedParameters } from '../lib/params';
+  import { openSaved, store } from '../lib/store.svelte';
 
-  let saved = store.saved
+  let saved = store.saved;
 
   function open(e: SubmitEvent) {
-    e.preventDefault()
-    openSaved()
+    e.preventDefault();
+    openSaved();
   }
 
   // The parameters a saved file holds, with the names the forms use
   let parameters = $derived(
     saved.run ? savedParameters(saved.run.fit_parameters) : [],
-  )
+  );
 </script>
 
 <h1>Open a saved run</h1>
 <p>
-  A run saved by <code>fit</code>, or by the Rust crate, is a folder with one file
-  per generation in <code>fit_data</code>. Give its path to step through it. The
-  files hold each population and its scores, not the parents or the crossovers, so
-  this page cannot show how a generation was made.
+  A run saved by <code>fit</code>, or by the Rust crate, is a folder with one
+  file per generation in <code>fit_data</code>. Give its path to step through
+  it. The files hold each population and its scores, not the parents or the
+  crossovers, so this page cannot show how a generation was made.
 </p>
 
 <form class="card open" onsubmit={open}>
@@ -36,7 +36,11 @@
       autocomplete="off"
     />
   </label>
-  <button class="primary" type="submit" disabled={saved.running || !saved.path.trim()}>
+  <button
+    class="primary"
+    type="submit"
+    disabled={saved.running || !saved.path.trim()}
+  >
     {saved.running ? 'Reading the files…' : 'Open'}
   </button>
   <p class="muted">

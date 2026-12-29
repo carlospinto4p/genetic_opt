@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { linePath, linearScale, lonePoints, plotSize } from '../lib/chart'
-  import { fmt, niceTicks } from '../lib/format'
+  import { linePath, linearScale, lonePoints, plotSize } from '../lib/chart';
+  import { fmt, niceTicks } from '../lib/format';
 
   // Values per generation, one line per series, on one axis. A
   // click picks a generation; `selected` draws it as a vertical line.
   // A `null` value, too large for a float, is a gap in the line.
   interface Series {
-    name: string
-    color: string
-    values: (number | null)[]
+    name: string;
+    color: string;
+    values: (number | null)[];
   }
 
   let {
@@ -20,77 +20,79 @@
     yMin = undefined,
     yMax = undefined,
   }: {
-    series: Series[]
-    selected?: number
-    onselect?: (i: number) => void
-    height?: number
-    format?: (v: number) => string
-    yMin?: number
-    yMax?: number
-  } = $props()
+    series: Series[];
+    selected?: number;
+    onselect?: (i: number) => void;
+    height?: number;
+    format?: (v: number) => string;
+    yMin?: number;
+    yMax?: number;
+  } = $props();
 
-  let width = $state(600)
-  let hover = $state(-1)
+  let width = $state(600);
+  let hover = $state(-1);
 
-  let n = $derived(series[0]?.values.length ?? 0)
+  let n = $derived(series[0]?.values.length ?? 0);
   let ticks = $derived.by(() => {
-    const all = series.flatMap((s) => s.values.filter((v) => v !== null))
-    return niceTicks(yMin ?? Math.min(...all), yMax ?? Math.max(...all))
-  })
+    const all = series.flatMap((s) => s.values.filter((v) => v !== null));
+    return niceTicks(yMin ?? Math.min(...all), yMax ?? Math.max(...all));
+  });
   // The left side fits the longest tick label, such as 0.000036
   let pad = $derived({
     l: Math.max(60, 16 + 8 * Math.max(...ticks.map((t) => format(t).length))),
     r: 90,
     t: 14,
     b: 32,
-  })
-  let size = $derived(plotSize(width, height, pad))
-  let plotW = $derived(size.w)
-  let plotH = $derived(size.h)
+  });
+  let size = $derived(plotSize(width, height, pad));
+  let plotW = $derived(size.w);
+  let plotH = $derived(size.h);
 
   // One generation alone sits in the middle
   let x = $derived(
     n <= 1 ? () => pad.l + plotW / 2 : linearScale(0, n - 1, pad.l, plotW),
-  )
+  );
   let y = $derived(
     linearScale(ticks[0], ticks[ticks.length - 1], pad.t + plotH, -plotH),
-  )
+  );
 
   let xTicks = $derived.by(() => {
-    if (n <= 1) return [0]
+    if (n <= 1) return [0];
     return niceTicks(0, n - 1, Math.min(8, n - 1)).filter(
       (t) => Number.isInteger(t) && t <= n - 1,
-    )
-  })
+    );
+  });
 
   // Labels at the end of each line, pushed apart so they do not overlap.
   // A line ending in a gap is labelled at its last value.
   let endLabels = $derived.by(() => {
     const labels = series
       .flatMap((s) => {
-        const last = s.values.filter((v) => v !== null).at(-1)
-        return last === undefined ? [] : [{ name: s.name, color: s.color, y: y(last) }]
+        const last = s.values.filter((v) => v !== null).at(-1);
+        return last === undefined
+          ? []
+          : [{ name: s.name, color: s.color, y: y(last) }];
       })
-      .sort((a, b) => a.y - b.y)
+      .sort((a, b) => a.y - b.y);
     for (let i = 1; i < labels.length; i++) {
-      labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 17)
+      labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 17);
     }
-    return labels
-  })
+    return labels;
+  });
 
   function path(values: (number | null)[]): string {
-    return linePath(values.map((v, i) => (v === null ? null : [x(i), y(v)])))
+    return linePath(values.map((v, i) => (v === null ? null : [x(i), y(v)])));
   }
 
   function label(v: number | null): string {
-    return v === null ? 'too large' : format(v)
+    return v === null ? 'too large' : format(v);
   }
 
   function indexAt(e: MouseEvent): number {
-    const rect = (e.currentTarget as SVGElement).getBoundingClientRect()
-    const px = e.clientX - rect.left - pad.l
-    if (n <= 1) return 0
-    return Math.max(0, Math.min(n - 1, Math.round((px / plotW) * (n - 1))))
+    const rect = (e.currentTarget as SVGElement).getBoundingClientRect();
+    const px = e.clientX - rect.left - pad.l;
+    if (n <= 1) return 0;
+    return Math.max(0, Math.min(n - 1, Math.round((px / plotW) * (n - 1))));
   }
 </script>
 
@@ -112,8 +114,8 @@
     onmouseleave={() => (hover = -1)}
     onclick={(e) => onselect?.(indexAt(e))}
     onkeydown={(e) => {
-      if (e.key === 'ArrowRight') onselect?.(Math.min(n - 1, selected + 1))
-      if (e.key === 'ArrowLeft') onselect?.(Math.max(0, selected - 1))
+      if (e.key === 'ArrowRight') onselect?.(Math.min(n - 1, selected + 1));
+      if (e.key === 'ArrowLeft') onselect?.(Math.max(0, selected - 1));
     }}
   >
     {#each ticks as t (t)}

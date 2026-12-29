@@ -1,4 +1,4 @@
-import type { Generation, Member } from './api'
+import type { Generation, Member } from './api';
 
 /**
  * The generation at `index`, or the last one when `index` is past it, as
@@ -9,9 +9,9 @@ export function generationAt<D>(
   generations: Generation<D>[],
   index: number,
 ): { generation: Generation<D>; previous: Member<D>[] } {
-  const i = Math.min(index, generations.length - 1)
+  const i = Math.min(index, generations.length - 1);
   return {
     generation: generations[i],
     previous: generations[i - 1]?.population ?? [],
-  }
+  };
 }

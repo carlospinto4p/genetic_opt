@@ -1,31 +1,31 @@
 <script lang="ts">
-  import Sidebar from './components/Sidebar.svelte'
-  import { getInfo } from './lib/api'
-  import { route } from './lib/router.svelte'
-  import FunctionLab from './pages/FunctionLab.svelte'
-  import Guide from './pages/Guide.svelte'
-  import Knapsack from './pages/Knapsack.svelte'
-  import SavedRun from './pages/SavedRun.svelte'
+  import Sidebar from './components/Sidebar.svelte';
+  import { getInfo } from './lib/api';
+  import { route } from './lib/router.svelte';
+  import FunctionLab from './pages/FunctionLab.svelte';
+  import Guide from './pages/Guide.svelte';
+  import Knapsack from './pages/Knapsack.svelte';
+  import SavedRun from './pages/SavedRun.svelte';
 
-  let name = $state('')
-  let version = $state('')
+  let name = $state('');
+  let version = $state('');
 
   $effect(() => {
     getInfo()
       .then((info) => {
-        name = info.name
-        version = info.version
+        name = info.name;
+        version = info.version;
       })
-      .catch((error) => console.warn('Could not load /api/info:', error))
-  })
+      .catch((error) => console.warn('Could not load /api/info:', error));
+  });
 
-  let main: HTMLElement | undefined = $state()
+  let main: HTMLElement | undefined = $state();
 
   $effect(() => {
     // A new page starts at its top
-    void route.path
-    main?.scrollTo(0, 0)
-  })
+    void route.path;
+    main?.scrollTo(0, 0);
+  });
 </script>
 
 <div class="shell">

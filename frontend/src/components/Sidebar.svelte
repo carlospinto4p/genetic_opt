@@ -1,73 +1,74 @@
 <script lang="ts">
-  import { pages, route } from '../lib/router.svelte'
+  import { pages, route } from '../lib/router.svelte';
 
-  let { name = '', version = '' }: { name?: string; version?: string } = $props()
+  let { name = '', version = '' }: { name?: string; version?: string } =
+    $props();
 
-  const MIN_WIDTH = 180
-  const MAX_WIDTH = 420
-  const DEFAULT_WIDTH = 260
-  const STORAGE_KEY = 'genetic_opt.sidebarWidth'
+  const MIN_WIDTH = 180;
+  const MAX_WIDTH = 420;
+  const DEFAULT_WIDTH = 260;
+  const STORAGE_KEY = 'genetic_opt.sidebarWidth';
 
   function loadWidth(): number {
     try {
-      const raw = Number(localStorage.getItem(STORAGE_KEY))
-      return raw >= MIN_WIDTH && raw <= MAX_WIDTH ? raw : DEFAULT_WIDTH
+      const raw = Number(localStorage.getItem(STORAGE_KEY));
+      return raw >= MIN_WIDTH && raw <= MAX_WIDTH ? raw : DEFAULT_WIDTH;
     } catch {
-      return DEFAULT_WIDTH
+      return DEFAULT_WIDTH;
     }
   }
 
   function saveWidth() {
     try {
-      localStorage.setItem(STORAGE_KEY, String(width))
+      localStorage.setItem(STORAGE_KEY, String(width));
     } catch {
       // The width is only kept for this visit
     }
   }
 
-  let width = $state(loadWidth())
-  let dragging = $state(false)
+  let width = $state(loadWidth());
+  let dragging = $state(false);
 
-  const clamp = (n: number) => Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, n))
+  const clamp = (n: number) => Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, n));
 
   function startResize(e: MouseEvent) {
-    e.preventDefault()
-    dragging = true
-    const startX = e.clientX
-    const startW = width
-    document.body.style.userSelect = 'none'
-    document.body.style.cursor = 'col-resize'
+    e.preventDefault();
+    dragging = true;
+    const startX = e.clientX;
+    const startW = width;
+    document.body.style.userSelect = 'none';
+    document.body.style.cursor = 'col-resize';
     const onMove = (ev: MouseEvent) => {
-      width = clamp(startW + (ev.clientX - startX))
-    }
+      width = clamp(startW + (ev.clientX - startX));
+    };
     const onUp = () => {
-      dragging = false
-      document.body.style.userSelect = ''
-      document.body.style.cursor = ''
-      saveWidth()
-      window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('mouseup', onUp)
-    }
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('mouseup', onUp)
+      dragging = false;
+      document.body.style.userSelect = '';
+      document.body.style.cursor = '';
+      saveWidth();
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
   }
 
   function resetWidth() {
-    width = DEFAULT_WIDTH
-    saveWidth()
+    width = DEFAULT_WIDTH;
+    saveWidth();
   }
 
   function onHandleKey(e: KeyboardEvent) {
-    const step = e.shiftKey ? 24 : 8
-    let next = width
-    if (e.key === 'ArrowLeft') next = width - step
-    else if (e.key === 'ArrowRight') next = width + step
-    else if (e.key === 'Home') next = MIN_WIDTH
-    else if (e.key === 'End') next = MAX_WIDTH
-    else return
-    e.preventDefault()
-    width = clamp(next)
-    saveWidth()
+    const step = e.shiftKey ? 24 : 8;
+    let next = width;
+    if (e.key === 'ArrowLeft') next = width - step;
+    else if (e.key === 'ArrowRight') next = width + step;
+    else if (e.key === 'Home') next = MIN_WIDTH;
+    else if (e.key === 'End') next = MAX_WIDTH;
+    else return;
+    e.preventDefault();
+    width = clamp(next);
+    saveWidth();
   }
 </script>
 

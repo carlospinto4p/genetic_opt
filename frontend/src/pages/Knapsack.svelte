@@ -1,52 +1,52 @@
 <script lang="ts">
-  import FitForm from '../components/FitForm.svelte'
-  import GeneStrip from '../components/GeneStrip.svelte'
-  import RunView from '../components/RunView.svelte'
-  import ServerError from '../components/ServerError.svelte'
-  import { runKnapsack } from '../lib/api'
-  import { fmt } from '../lib/format'
-  import { offGenes, tooLarge } from '../lib/knapsack'
-  import { loadExamples, resetLab, runLab, store } from '../lib/store.svelte'
+  import FitForm from '../components/FitForm.svelte';
+  import GeneStrip from '../components/GeneStrip.svelte';
+  import RunView from '../components/RunView.svelte';
+  import ServerError from '../components/ServerError.svelte';
+  import { runKnapsack } from '../lib/api';
+  import { fmt } from '../lib/format';
+  import { offGenes, tooLarge } from '../lib/knapsack';
+  import { loadExamples, resetLab, runLab, store } from '../lib/store.svelte';
 
-  loadExamples()
+  loadExamples();
 
-  let lab = store.knapsack
+  let lab = store.knapsack;
 
   function addObject() {
-    lab.problem!.weights.push(10)
-    lab.problem!.values.push(10)
+    lab.problem!.weights.push(10);
+    lab.problem!.values.push(10);
   }
 
   function removeObject(i: number) {
-    lab.problem!.weights.splice(i, 1)
-    lab.problem!.values.splice(i, 1)
+    lab.problem!.weights.splice(i, 1);
+    lab.problem!.values.splice(i, 1);
   }
 
   function run() {
-    lab.error = tooLarge(lab.problem!)
-    if (!lab.error) runLab(lab, runKnapsack)
+    lab.error = tooLarge(lab.problem!);
+    if (!lab.error) runLab(lab, runKnapsack);
   }
 
   let totalWeight = $derived(
     lab.problem ? lab.problem.weights.reduce((a, b) => a + b, 0) : 0,
-  )
+  );
 </script>
 
 <h1>The knapsack problem</h1>
 <p>
   Some objects each have a weight and a value. A bag holds up to a given weight.
   Which objects give the most value without going over? This is the
-  <code>Knapsack</code> example of the package, and the defaults are the ones in
-  its README.
+  <code>Knapsack</code> example of the package, and the defaults are the ones in its
+  README.
 </p>
 
 <div class="card explain">
   <h3>How a chromosome stands for a bag</h3>
   <p>
-    One gene per object: <b>1</b> asks to put it in, <b>0</b> leaves it out. The
-    decoding goes through the objects in order and puts in each one asked for. At
-    the first one that does not fit, the bag is closed: that object and every later
-    one stay out. The score is the total value of the objects in the bag.
+    One gene per object: <b>1</b> asks to put it in, <b>0</b> leaves it out. The decoding
+    goes through the objects in order and puts in each one asked for. At the first
+    one that does not fit, the bag is closed: that object and every later one stay
+    out. The score is the total value of the objects in the bag.
   </p>
   <p class="muted">
     So two different chromosomes can stand for the same bag. A crossed-out gene
@@ -74,8 +74,20 @@
           {#each lab.problem.weights as _, i (i)}
             <tr>
               <td class="num">{i + 1}</td>
-              <td><input type="number" min="0" bind:value={lab.problem.weights[i]} /></td>
-              <td><input type="number" min="0" bind:value={lab.problem.values[i]} /></td>
+              <td>
+                <input
+                  type="number"
+                  min="0"
+                  bind:value={lab.problem.weights[i]}
+                />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  min="0"
+                  bind:value={lab.problem.values[i]}
+                />
+              </td>
               <td class="num">
                 {lab.problem.weights[i]
                   ? fmt(lab.problem.values[i] / lab.problem.weights[i], 3)
@@ -85,8 +97,10 @@
                 <button
                   disabled={lab.problem.weights.length <= 1}
                   onclick={() => removeObject(i)}
-                  aria-label={`Remove object ${i + 1}`}>✕</button
+                  aria-label={`Remove object ${i + 1}`}
                 >
+                  ✕
+                </button>
               </td>
             </tr>
           {/each}
@@ -95,8 +109,10 @@
       <div class="actions">
         <button
           disabled={lab.problem.weights.length >= store.examples.limits.genes}
-          onclick={addObject}>Add an object</button
+          onclick={addObject}
         >
+          Add an object
+        </button>
         <button onclick={() => resetLab(lab, store.examples!.knapsack)}>
           Back to the README example
         </button>
@@ -115,11 +131,7 @@
       <h3>Parameters of the run</h3>
       <FitForm bind:params={lab.problem.fit} limits={store.examples.limits} />
       <div class="actions">
-        <button
-          class="primary"
-          disabled={lab.running}
-          onclick={run}
-        >
+        <button class="primary" disabled={lab.running} onclick={run}>
           {lab.running ? 'Running…' : 'Run the algorithm'}
         </button>
         {#if lab.error}<span class="error">{lab.error}</span>{/if}
@@ -133,19 +145,30 @@
     <RunView run={lab.run} params={ran.fit} decodedLabel="Bag" off={offGenes}>
       {#snippet problem(generation)}
         {@const best = generation.population[0]}
-        {@const weight = best.decoded.reduce((s, g, i) => s + g * ran.weights[i], 0)}
+        {@const weight = best.decoded.reduce(
+          (s, g, i) => s + g * ran.weights[i],
+          0,
+        )}
         <div class="card">
           <h3>Best bag of this generation</h3>
           <GeneStrip genes={best.genes} off={offGenes(best)} size={28} />
           <div class="objects">
             {#each ran.weights as w, i (i)}
               {@const state =
-                best.decoded[i] === 1 ? 'in' : best.genes[i] === 1 ? 'nofit' : 'out'}
+                best.decoded[i] === 1
+                  ? 'in'
+                  : best.genes[i] === 1
+                    ? 'nofit'
+                    : 'out'}
               <div class="object {state}">
                 <div class="object-name">Object {i + 1}</div>
                 <div>weight {w} · value {ran.values[i]}</div>
                 <div class="object-state">
-                  {state === 'in' ? 'in the bag' : state === 'nofit' ? 'did not fit' : 'left out'}
+                  {state === 'in'
+                    ? 'in the bag'
+                    : state === 'nofit'
+                      ? 'did not fit'
+                      : 'left out'}
                 </div>
               </div>
             {/each}
@@ -153,7 +176,10 @@
           <div class="fill" aria-label={`Weight ${weight} of ${ran.capacity}`}>
             <div
               class="fill-bar"
-              style="width: {Math.min(100, (100 * weight) / (ran.capacity || 1))}%"
+              style="width: {Math.min(
+                100,
+                (100 * weight) / (ran.capacity || 1),
+              )}%"
             ></div>
           </div>
           <p class="muted">
