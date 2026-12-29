@@ -2,6 +2,13 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.13 - 29th December 2026
+
+- Added an `oxlint` pre-commit check. A commit is refused when it
+  finds code that is likely wrong in the frontend files it changes.
+  `corepack pnpm -C frontend run lint` checks every file.
+
+
 ### v9.2.12 - 29th December 2026
 
 - Added a `svelte-check` pre-commit check. A commit that changes the
