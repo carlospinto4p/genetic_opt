@@ -2,6 +2,14 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.14 - 29th December 2026
+
+- Added a `prettier` pre-commit check. It formats the frontend files a
+  commit changes. When it changes one, the commit stops so the result can
+  be staged. `corepack pnpm -C frontend run format` formats every file.
+- Formatted all the frontend code, in the style most of it already had.
+
+
 ### v9.2.13 - 29th December 2026
 
 - Added an `oxlint` pre-commit check. A commit is refused when it
