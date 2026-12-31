@@ -2,6 +2,15 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.16 - 31st December 2026
+
+- Updated the comments and help text of two changelog scripts from their
+  shared source. They no longer name other projects, and what they do has
+  not changed.
+  - `scripts/changelog-add.sh`
+  - `.pre-commit-scripts/check_changelog_headers.sh`
+
+
 ### v9.2.15 - 31st December 2026
 
 - Rotated changelog: archived 4 entries to `changelog/2026.md`.
