@@ -2,6 +2,11 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.15 - 31st December 2026
+
+- Rotated changelog: archived 4 entries to `changelog/2026.md`.
+
+
 ### v9.2.14 - 29th December 2026
 
 - Added a `prettier` pre-commit check. It formats the frontend files a
@@ -280,77 +285,3 @@
     place of `fetch`, and `renderPage`, a page with an empty store.
   - `frontend/src/fixtures/`: four replies recorded from the server, on
     small runs of the default problems.
-
-
-### v9.0.10 - 25th October 2026
-
-- Fixed: the explainer's score chart drew a mean or median too large
-  for a float, sent as `null` since v9.0.8, at 0, and stretched its
-  axis down to it. It now leaves a gap in the line:
-  - `frontend/src/lib/chart.ts`: `linePath` takes `null` points and
-    starts the line again after them. Added `lonePoints`, the values
-    with a gap on both sides, which the chart draws as dots.
-  - `frontend/src/components/LineChart.svelte`: the axis ignores the
-    gaps, a line ending in a gap is labelled at its last value, and the
-    tooltip reads "too large" for one.
-  - `frontend/src/lib/api.ts`: `Metrics` types `mean`, `median` and
-    `var` as `number | null`.
-- Added 6 tests to `frontend/src/lib/chart.test.ts`.
-
-
-### v9.0.9 - 25th October 2026
-
-- Added `frontend/src/lib/generations.ts`: `generationAt`, the
-  generation at an index, or the last one when the index is past it,
-  and the population before it. `RunView.svelte` used to work these out
-  inline.
-- Added `frontend/src/lib/generations.test.ts`: 3 tests, including an
-  index past the last generation, as when a shorter run replaces the
-  one the index was set on.
-
-
-### v9.0.8 - 25th October 2026
-
-- Fixed two `OverflowError`s on scores too large for a float, each a
-  500 error in the explainer's Knapsack page:
-  - `algorithms/base.py`: an `int` score too large for a float stops
-    the run with "a score that is not finite", as an infinite one does
-    since v9.0.7. Added `_is_finite`, used by `_sort_population` and
-    `_first_chromosomes`.
-  - `metrics.py`: `get_population_metrics` turns the scores into
-    floats first, so finite `int` scores whose sum is too large give an
-    infinite mean instead of raising.
-- Decided what a mean, median or variance too large for a float does:
-  it is infinite, the run goes on, and the explainer gets `null`. Said
-  in the `Metric` docstring and `README.md`.
-- Added tests:
-  - `tests/unit/test_metrics.py`: an infinite variance of finite
-    scores, and an infinite mean of `int` scores.
-  - `tests/unit/algorithms/test_base.py`: an `int` score too large for
-    a float, from the fitness function and in a first population.
-  - `tests/integration/web/test_app.py`: the Knapsack run refuses
-    values too large for a float, and sends an infinite variance as
-    `null`.
-
-
-### v9.0.7 - 25th October 2026
-
-- Fixed: a score that is infinite stops the run with a validation
-  error, as a NaN score has since v5.0.4, in both implementations and
-  for both a scored Chromosome and a given first population. The error
-  now names the value: "gave a score that is not finite, inf, to the
-  Chromosome ...". Before, an infinite score made the variance of the
-  generation NaN, kept the stop when the mean does not change from
-  firing, and reached the explainer as a `null` score.
-  - `algorithms/base.py`: `_sort_population` and `_first_chromosomes`
-    check `isfinite`.
-  - `crates/genetic_opt/src/algorithm.rs`: `not_finite_score_error`
-    replaces `nan_score_error`.
-  - `README.md` and the `Problem::fitness` doc say so.
-- Updated the tests to NaN, infinity and minus infinity:
-  - `tests/unit/algorithms/test_base.py`:
-    `test_fit_refuses_a_score_that_is_not_finite`, and a first
-    population with a `-inf` score.
-  - `crates/genetic_opt/tests/algorithm.rs`:
-    `a_score_that_is_not_finite_stops_the_run`, and a first population
-    with an infinite score.
