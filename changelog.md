@@ -2,6 +2,11 @@
 ## Changelog - Genetic-Opt
 
 
+### v9.2.17 - 1st January 2027
+
+- Rotated changelog: archived 2 entries to `changelog/2026.md`.
+
+
 ### v9.2.16 - 31st December 2026
 
 - Updated the comments and help text of two changelog scripts from their
@@ -262,35 +267,3 @@
   - `pyproject.toml`: the author email is now the GitHub account's.
   - `AGENTS.md`, `CLAUDE.md`, `docs/releasing.md`: removed the paths to the
     owner's home folder and the references to personal global rules.
-
-
-### v9.0.12 - 28th October 2026
-
-- Rotated changelog: archived 25 entries to `changelog/2026.md`.
-
-
-### v9.0.11 - 25th October 2026
-
-- Added component tests for the explainer, 57 of them, run in jsdom by
-  `pnpm --dir frontend test` with the other front-end tests:
-  - `frontend/src/components/`: `LineChart`, `GeneStrip`,
-    `PopulationTable`, `BreedingView`, `RunView`, `FunctionPlot` and
-    `Sidebar`.
-  - `frontend/src/pages/`: `Knapsack`, `FunctionLab` and `SavedRun`,
-    with `FitForm` through them.
-  - `frontend/src/App.test.ts`: the name and version from `/api/info`,
-    and the page shown for the address.
-- `Guide.svelte` and `ServerError.svelte` have none: they show fixed
-  text.
-- Added the set-up:
-  - `frontend/package.json`: `jsdom` and `@testing-library/svelte` as
-    dev dependencies. Neither has an install script.
-  - `frontend/vite.config.ts`: the `svelteTesting` plugin, and
-    `test-setup.ts` as a setup file. A component test sets
-    `// @vitest-environment jsdom`; the rest still run without a DOM.
-  - `frontend/src/test-setup.ts`: `ResizeObserver` and `scrollTo`,
-    which jsdom lacks, and a width of 600 for every element.
-  - `frontend/src/test-pages.ts`: `serve`, the server's replies in
-    place of `fetch`, and `renderPage`, a page with an empty store.
-  - `frontend/src/fixtures/`: four replies recorded from the server, on
-    small runs of the default problems.
